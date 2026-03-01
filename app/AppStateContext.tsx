@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { AppState, defaultState, loadState, saveState, makeId, Zone, CropId } from "./state";
+import { AppState, CropId, defaultState, loadState, makeId, saveState, Zone } from "./state";
 
 type AppStateContextValue = {
   state: AppState;
@@ -48,6 +48,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       zones: prev.zones.map((z) => (z.id === zoneId ? { ...z, crop } : z)),
     }));
   };
+
+  const updateZoneDetails = (zoneId: string, updates: { name?: string; areaHa?: number }) => {
+  setState((prev) => ({
+    ...prev,
+    zones: prev.zones.map((z) => (z.id === zoneId ? { ...z, ...updates } : z)),
+  }));
+};
 
   const toggleCropEnabled = (cropId: CropId) => {
     setState((prev) => {
@@ -120,6 +127,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       deleteZone,
       setOverride,
       logIrrigation,
+      updateZoneDetails,
     }),
     [state, isLoaded]
   );
