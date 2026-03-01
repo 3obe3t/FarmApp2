@@ -137,7 +137,7 @@ export default function MapZones() {
       {/* BOTTOM BAR */}
       <View style={styles.bottomBar}>
         <PrimaryButton label="+ Zone" onPress={() => addZone(`Zone ${state.zones.length + 1}`, 1.0)} />
-        <SecondaryButton label="Back" onPress={() => (router.canGoBack() ? router.back() : router.push("/"))} />
+       
         <SecondaryButton label="Dashboard" onPress={() => router.push("/")} />
       </View>
     </View>

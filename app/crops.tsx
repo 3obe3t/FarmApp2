@@ -93,7 +93,16 @@ export default function CropsScreen() {
 
       {/* BOTTOM BAR */}
       <View style={styles.bottomBar}>
-        <SecondaryButton label="Back" onPress={() => router.back()} />
+        <SecondaryButton
+          label="Back"
+          onPress={() => {
+            if (router.canGoBack()) {
+              router.back();
+            } else {
+              router.replace("/");
+            }
+          }}
+        />
       </View>
     </View>
   );
